@@ -205,7 +205,7 @@ export async function analizza(input: string): Promise<Risultato> {
     } catch { set("redirect", null); }
   } else set("redirect", false);
   set("piva", /p\.?\s?iva|partita\s+iva|vat\s*(n|number|:)|c\.?\s?f\.?\s*(e|\/)\s*p\.?\s?iva/i.test(testoPagina) || /\b(IT)?\s?\d{11}\b/.test(testoPagina.slice(-3000)));
-  set("privacy", hrefs.some((h) => /privacy/.test(h)) || links.some((l) => /privacy/.test(l.text)) || /iubenda\.com\/privacy-policy/.test(htmlLower));
+  set("privacy", hrefs.some((h) => /privacy|informativa/.test(h)) || /privacy\s*policy|informativa\s+(sulla\s+)?privacy|trattamento\s+dei\s+dati|cookie\s*policy/i.test(testoPagina) || /iubenda\.com\/privacy-policy|class="[^"]*(privacy|cookiepolicy)/i.test(html));
   set("cookie", /iubenda|cookiebot|complianz|cookieyes|cookie-law-info|cookie-script|onetrust|termly|osano|usercentrics|klaro|cookiefirst|cookie-notice|cookie_notice|moove_gdpr|borlabs|gdpr-cookie|tarteaucitron|cookieconsent|cmplz|didomi|quantcast|axeptio|consentmanager|wix-cookie|cookie banner/.test(htmlLower)
     || /(accett|rifiut)[a-z]*.{0,80}cookie|cookie.{0,120}(accett|rifiut|consenso)/i.test(testoPagina));
   set("recensioni", /recension|testimonian|dicono di noi|cosa dicono|opinioni dei|clienti soddisfatti|trustpilot|★|⭐|reviews/i.test(testoPagina) || /elfsight|trustindex|google-reviews|trustpilot|reviews-widget/.test(htmlLower));
